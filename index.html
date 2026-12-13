@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Azzeddine Saim – Étudiant en L3 Informatique</title>
+  <meta name="description" content="Portfolio d'Azzeddine Saim, étudiant en L3 Informatique en double diplôme France–Maroc, à la recherche d'un stage.">
+  <link rel="icon" href="images/icone.png">
+
+  <!-- L'aperçu du site quand on partage le lien (LinkedIn, WhatsApp...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://azzeddine-saim.github.io/">
+  <meta property="og:title" content="Azzeddine Saim – Étudiant en L3 Informatique">
+  <meta property="og:description" content="Double diplôme France–Maroc. Je recherche un stage, puis un master en alternance à partir de la rentrée 2027.">
+  <meta property="og:image" content="https://azzeddine-saim.github.io/images/photo.jpg">
+
+  <!-- Barlow pour le français, l'anglais et l'espagnol. IBM Plex Sans Arabic pour l'arabe. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- On applique le mode nuit avant l'affichage, pour éviter un flash blanc -->
+  <script>
+    try { document.documentElement.dataset.mode = localStorage.getItem("mode") || "jour"; } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <!-- ===== MENU ===== -->
+  <header class="menu">
+    <a href="#accueil" class="menu-logo" aria-label="AZZ">
+      <svg viewBox="0 0 799 326" aria-hidden="true">
+        <polygon points="155,1 163,1 323,246 250,248 159,108 72,251 0,253"/>
+        <polygon points="274,3 540,3 360,198 522,199 480,248 344,248 300,178 418,53 242,53"/>
+        <polygon points="555,2 797,2 620,199 799,199 759,249 499,249 677,51 522,51"/>
+        <polygon points="34,277 763,276 727,326 2,326"/>
+
+        <!-- Le reflet : une bande blanche transparente, visible seulement à l'intérieur des lettres -->
+        <defs>
+          <linearGradient id="lumiere">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="0.5" stop-color="#fff" stop-opacity="0.8"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="forme-logo">
+            <polygon points="155,1 163,1 323,246 250,248 159,108 72,251 0,253"/>
+            <polygon points="274,3 540,3 360,198 522,199 480,248 344,248 300,178 418,53 242,53"/>
+            <polygon points="555,2 797,2 620,199 799,199 759,249 499,249 677,51 522,51"/>
+            <polygon points="34,277 763,276 727,326 2,326"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#forme-logo)">
+          <polygon class="reflet" points="160,0 380,0 220,326 0,326" fill="url(#lumiere)"/>
+        </g>
+      </svg>
+    </a>
+
+    <!-- data-t="..." : le texte est traduit par textes.js -->
+    <nav id="menu-liens" class="menu-liens">
+      <a href="#a-propos" data-t="menu.apropos">À propos</a>
+      <a href="#competences" data-t="menu.competences">Compétences</a>
+      <a href="#projets" data-t="menu.projets">Projets</a>
+      <a href="#parcours" data-t="menu.parcours">Parcours</a>
+      <a href="#contact" data-t="menu.contact">Contact</a>
+    </nav>
+
+    <div class="menu-outils">
+      <select id="langue" aria-label="Langue / اللغة / Language / Idioma">
+        <option value="fr">FR</option>
+        <option value="ar">AR</option>
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+      </select>
+      <button id="mode" class="mode" type="button" aria-label="Mode nuit" aria-pressed="false" data-t-label="mode">
+        <svg class="lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
+      </button>
+      <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="menu-liens" data-t="menu.ouvrir">Menu</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== ACCUEIL ===== -->
+    <section id="accueil" class="accueil">
+      <canvas id="reseau" aria-hidden="true"></canvas>
+      <div class="accueil-texte">
+        <h1 data-t="nom">Azzeddine Saim</h1>
+        <p class="accueil-role" data-t="accueil.role">Étudiant en L3 Informatique, double diplôme France–Maroc</p>
+        <p class="accueil-objectif" data-t="accueil.objectif">Je recherche un stage, puis un master en alternance à partir de la rentrée 2027.</p>
+        <div class="boutons">
+          <a class="bouton bouton-plein" href="#contact" data-t="accueil.contact">Me contacter</a>
+          <a class="bouton bouton-clair" href="#projets" data-t="accueil.projets">Voir mes projets</a>
+        </div>
+      </div>
+
+      <!-- Le logo animé : des points se rassemblent pour le former (voir script.js). Un clic rejoue l'animation. -->
+      <button id="logo" class="logo" type="button" aria-label="Rejouer l'animation du logo" data-t-label="accueil.rejouer">
+        <svg viewBox="0 0 799 326" aria-hidden="true">
+          <polygon points="155,1 163,1 323,246 250,248 159,108 72,251 0,253"/>
+          <polygon points="274,3 540,3 360,198 522,199 480,248 344,248 300,178 418,53 242,53"/>
+          <polygon points="555,2 797,2 620,199 799,199 759,249 499,249 677,51 522,51"/>
+          <polygon points="34,277 763,276 727,326 2,326"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ===== À PROPOS ===== -->
+    <section id="a-propos" class="section">
+      <div>
+        <h2 data-t="menu.apropos">À propos</h2>
+        <img class="photo" src="images/photo.jpg" alt="Azzeddine Saim" width="640" height="800">
+      </div>
+      <div>
+        <div class="texte">
+          <p data-t="apropos.1">Je suis étudiant en L3 Informatique à l'Université Marie et Louis Pasteur, dans le cadre d'un échange étudiant et d'un double diplôme avec l'Université Mohammed Premier d'Oujda, au Maroc.</p>
+          <p data-t="apropos.2">Mon premier engagement remonte à 2022, avec le NASA Space Apps Challenge d'Oujda, dont je gérais les médias. J'ai ensuite participé à la création du FISTO Club, puis au comité de pilotage de DiNext'26. J'y ai appris à travailler en équipe et à communiquer.</p>
+          <p data-t="apropos.3">Ce qui m'attire le plus, c'est l'automatisation : laisser un programme faire les tâches répétitives. Je m'intéresse aussi à l'intelligence artificielle, à la cybersécurité, à la data science et à l'industrie 5.0.</p>
+        </div>
+        <dl class="bref">
+          <div><dt data-t="bref.recherche">Je recherche</dt><dd data-t="bref.recherche.v">Un stage en informatique</dd></div>
+          <div><dt data-t="bref.ensuite">Ensuite</dt><dd data-t="bref.ensuite.v">Un master en alternance, rentrée 2027</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== COMPÉTENCES ===== -->
+    <section id="competences" class="section">
+      <h2 data-t="menu.competences">Compétences</h2>
+      <dl class="competences">
+        <div><dt data-t="comp.langages">Langages</dt><dd data-t="comp.langages.v">Python, C++, JavaScript, HTML, CSS, Assembleur x86</dd></div>
+        <div><dt data-t="comp.dev">Développement</dt><dd data-t="comp.dev.v">Développement web, Qt</dd></div>
+        <div><dt data-t="comp.bases">Fondamentaux</dt><dd data-t="comp.bases.v">Algorithmique, structures de données, UML, algèbre relationnelle, traitement d'images</dd></div>
+        <div><dt data-t="comp.systemes">Systèmes</dt><dd data-t="comp.systemes.v">Linux, réseaux, sécurité informatique</dd></div>
+        <div><dt data-t="comp.equipe">En équipe</dt><dd data-t="comp.equipe.v">Travail d'équipe, organisation d'événements</dd></div>
+        <div><dt data-t="comp.langues">Langues</dt><dd data-t="comp.langues.v">Arabe (langue maternelle), français (B2), anglais (B1)</dd></div>
+      </dl>
+    </section>
+
+    <!-- ===== PROJETS : la liste est dans projets.js ===== -->
+    <section id="projets" class="section">
+      <h2 data-t="menu.projets">Projets</h2>
+      <div id="liste-projets" class="projets"></div>
+    </section>
+
+    <!-- ===== PARCOURS ===== -->
+    <section id="parcours" class="section">
+      <h2 data-t="menu.parcours">Parcours</h2>
+      <div>
+        <h3 data-t="parcours.formation">Formation</h3>
+        <ol class="frise">
+          <li>
+            <span class="date">2023</span>
+            <strong data-t="form.bac">Baccalauréat Sciences Mathématiques A</strong>
+            <span data-t="form.bac.lieu">Lycée Ibnou Al Haytham, Oujda</span>
+          </li>
+          <li>
+            <span class="date">2023 – 2026</span>
+            <strong data-t="form.deug">DEUG Génie Informatique</strong>
+            <span data-t="form.deug.lieu">Université Mohammed Premier, Oujda</span>
+          </li>
+          <li class="maintenant">
+            <span class="date" data-t="form.l3.date">Depuis sept. 2026</span>
+            <strong data-t="form.l3">Licence 3 Informatique</strong>
+            <span data-t="form.l3.lieu">Université Marie et Louis Pasteur, France</span>
+          </li>
+          <li class="futur">
+            <span class="date" data-t="form.futur.date">Rentrée 2027</span>
+            <strong data-t="form.futur">Master en alternance</strong>
+            <span data-t="form.futur.lieu">En recherche</span>
+          </li>
+        </ol>
+
+        <h3 data-t="parcours.engagement">Engagement</h3>
+        <ul class="engagements">
+          <li>
+            <img src="images/fisto.png" alt="" width="64" height="64">
+            <div>
+              <span class="date" data-t="eng.fisto.date">2025 – nov. 2026</span>
+              <strong data-t="eng.fisto">Membre fondateur et responsable média</strong>
+              <span data-t="eng.fisto.lieu">FISTO Club, club informatique de la Faculté des Sciences d'Oujda</span>
+            </div>
+          </li>
+          <li>
+            <img src="images/dinext.png" alt="" width="64" height="64">
+            <div>
+              <span class="date" data-t="eng.dinext.date">Mai 2026</span>
+              <strong data-t="eng.dinext">Membre du comité de pilotage</strong>
+              <span data-t="eng.dinext.lieu">DiNext'26 : hackathon, conférences et panels</span>
+            </div>
+          </li>
+          <li>
+            <img src="images/fso.png" alt="" width="64" height="64">
+            <div>
+              <span class="date" data-t="eng.ntics.date">Nov. 2025</span>
+              <strong data-t="eng.ntics">Membre du comité étudiant</strong>
+              <span data-t="eng.ntics.lieu">NTICS'25, conférence internationale à la Faculté des Sciences d'Oujda</span>
+            </div>
+          </li>
+          <li>
+            <img src="images/nasa.png" alt="" width="64" height="64">
+            <div>
+              <span class="date">2022 – 2023</span>
+              <strong data-t="eng.nasa">Responsable média</strong>
+              <span data-t="eng.nasa.lieu">NASA Space Apps Challenge, Oujda</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="contact">
+      <div class="contact-contenu">
+        <div>
+          <h2 data-t="contact.titre">Un stage à proposer&nbsp;?</h2>
+          <p data-t="contact.texte">Écrivez-moi, je vous réponds avec plaisir.</p>
+          <p class="contact-liens">
+            <a href="mailto:saim.azzeddine.fr@gmail.com" dir="ltr">saim.azzeddine.fr@gmail.com</a>
+            <a href="https://www.linkedin.com/in/azzeddine-saim" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/azzeddine-saim</a>
+          </p>
+        </div>
+
+        <form id="formulaire" class="formulaire">
+          <label for="nom" data-t="contact.nom">Nom complet</label>
+          <input id="nom" name="nom" type="text" autocomplete="name" required maxlength="100">
+
+          <label for="email" data-t="contact.email">Votre email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="150" dir="ltr">
+
+          <label for="message" data-t="contact.message">Votre message</label>
+          <textarea id="message" name="message" rows="5" required maxlength="3000"></textarea>
+
+          <!-- Piège à robots : invisible pour les humains, les robots le remplissent -->
+          <input class="piege" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <button class="bouton bouton-blanc" type="submit" data-t="contact.envoyer">Envoyer le message</button>
+          <p id="resultat" class="resultat" role="status"></p>
+          <p class="formulaire-note" data-t="contact.note">Le message m'est transmis par le service FormSubmit. Je l'utilise seulement pour vous répondre.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="textes.js"></script>
+  <script src="projets.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
