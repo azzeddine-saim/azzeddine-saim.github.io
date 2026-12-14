@@ -28,6 +28,7 @@ function changerLangue(nouvelle) {
   $("#resultat").textContent = "";
   changerMenu(false);
   afficherProjets();
+  afficherPhotos();
 }
 
 $("#langue").addEventListener("change", (e) => {
@@ -115,7 +116,56 @@ function afficherProjets() {
 }
 
 
-// ===== 5. FORMULAIRE DE CONTACT =====
+// ===== 5. PHOTOS (la liste est dans photos.js) =====
+const boutonPlus = $("#plus-photos");
+const grandePhoto = $("#grande-photo");
+let toutesLesPhotos = false;
+
+function afficherPhotos() {
+  const liste = $("#liste-photos");
+  liste.replaceChildren();
+
+  PHOTOS.slice(0, toutesLesPhotos ? PHOTOS.length : PHOTOS_VISIBLES).forEach((photo) => {
+    const image = creer("img");
+    image.loading = "lazy"; // chargée seulement quand on s'en approche
+    image.width = photo.largeur;
+    image.height = photo.hauteur;
+    image.alt = traduire(photo.alt);
+    image.src = photo.image;
+
+    const bouton = creer("button");
+    bouton.type = "button";
+    bouton.append(image);
+    bouton.addEventListener("click", () => agrandir(photo));
+
+    const element = creer("li");
+    element.style.setProperty("--forme", photo.largeur / photo.hauteur); // utilisé dans style.css
+    element.append(bouton, creer("span", photo.titre));
+    liste.append(element);
+  });
+
+  boutonPlus.textContent = texte(toutesLesPhotos ? "photos.moins" : "photos.plus");
+  boutonPlus.setAttribute("aria-expanded", toutesLesPhotos);
+}
+
+boutonPlus.addEventListener("click", () => {
+  toutesLesPhotos = !toutesLesPhotos;
+  afficherPhotos();
+  if (!toutesLesPhotos) $("#photos").scrollIntoView();
+});
+
+function agrandir(photo) {
+  const image = grandePhoto.querySelector("img");
+  image.src = photo.image;
+  image.alt = traduire(photo.alt);
+  grandePhoto.showModal(); // la touche Échap la ferme aussi
+}
+grandePhoto.addEventListener("click", (e) => {
+  if (e.target.tagName !== "IMG") grandePhoto.close(); // clic à côté, ou sur « Fermer »
+});
+
+
+// ===== 6. FORMULAIRE DE CONTACT =====
 // Le site n'a pas de serveur : c'est FormSubmit (gratuit) qui transforme le formulaire en email.
 // Au premier message, FormSubmit envoie un email de confirmation à cette adresse. Il faut l'accepter.
 const ENVOI = "https://formsubmit.co/ajax/saim.azzeddine.fr@gmail.com";
@@ -153,7 +203,7 @@ $("#formulaire").addEventListener("submit", async (e) => {
 });
 
 
-// ===== 6. LOGO ANIMÉ ET RÉSEAU DE POINTS =====
+// ===== 7. LOGO ANIMÉ ET RÉSEAU DE POINTS =====
 // Des centaines de grains flottent, se rassemblent et forment le logo. Le logo se remplit,
 // puis le réseau de points s'accroche à ses coins.
 const accueil = $("#accueil");
