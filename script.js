@@ -125,7 +125,7 @@ function afficherPhotos() {
   const liste = $("#liste-photos");
   liste.replaceChildren();
 
-  PHOTOS.slice(0, toutesLesPhotos ? PHOTOS.length : PHOTOS_VISIBLES).forEach((photo) => {
+  PHOTOS.slice(0, toutesLesPhotos ? PHOTOS.length : PHOTOS_VISIBLES).forEach((photo, numero) => {
     const image = creer("img");
     image.loading = "lazy"; // chargée seulement quand on s'en approche
     image.width = photo.largeur;
@@ -136,7 +136,7 @@ function afficherPhotos() {
     const bouton = creer("button");
     bouton.type = "button";
     bouton.append(image);
-    bouton.addEventListener("click", () => agrandir(photo));
+    bouton.addEventListener("click", () => agrandir(numero));
 
     const element = creer("li");
     element.style.setProperty("--forme", photo.largeur / photo.hauteur); // utilisé dans style.css
@@ -154,14 +154,57 @@ boutonPlus.addEventListener("click", () => {
   if (!toutesLesPhotos) $("#photos").scrollIntoView();
 });
 
-function agrandir(photo) {
+// --- La photo en grand : on passe de l'une à l'autre sans la fermer ---
+let photoOuverte = 0; // sa place dans PHOTOS
+
+function agrandir(numero) {
+  montrerPhoto(numero);
+  grandePhoto.showModal(); // la touche Échap la ferme aussi
+}
+
+function montrerPhoto(numero) {
+  const total = PHOTOS.length;
+  photoOuverte = (numero + total) % total; // après la dernière on revient à la première, et l'inverse
+  const photo = PHOTOS[photoOuverte];
   const image = grandePhoto.querySelector("img");
   image.src = photo.image;
   image.alt = traduire(photo.alt);
-  grandePhoto.showModal(); // la touche Échap la ferme aussi
+  $("#photo-titre").textContent = photo.titre;
+  $("#photo-numero").textContent = `${photoOuverte + 1} / ${total}`;
+  $("#photo-avant").setAttribute("aria-label", texte("photos.avant"));
+  $("#photo-apres").setAttribute("aria-label", texte("photos.apres"));
+
+  // On charge les deux voisines d'avance, pour qu'elles s'affichent tout de suite
+  [photoOuverte + 1, photoOuverte - 1 + total].forEach((n) => (new Image().src = PHOTOS[n % total].image));
 }
+
+// sens : 1 = vers la droite de l'écran, -1 = vers la gauche. En arabe, la suite est à gauche.
+function allerVers(sens) {
+  montrerPhoto(photoOuverte + (document.documentElement.dir === "rtl" ? -sens : sens));
+}
+
+$("#photo-avant").addEventListener("click", () => montrerPhoto(photoOuverte - 1));
+$("#photo-apres").addEventListener("click", () => montrerPhoto(photoOuverte + 1));
+
 grandePhoto.addEventListener("click", (e) => {
-  if (e.target.tagName !== "IMG") grandePhoto.close(); // clic à côté, ou sur « Fermer »
+  if (!e.target.closest("img, .fleche")) grandePhoto.close(); // clic à côté, ou sur « Fermer »
+});
+grandePhoto.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") allerVers(1);
+  if (e.key === "ArrowLeft") allerVers(-1);
+});
+
+// Au téléphone : glisser le doigt vers la gauche amène la photo qui est à droite
+let doigt = null;
+grandePhoto.addEventListener("touchstart", (e) => {
+  doigt = e.touches.length === 1 ? e.touches[0] : null; // deux doigts : c'est un zoom
+}, { passive: true });
+grandePhoto.addEventListener("touchend", (e) => {
+  if (!doigt) return;
+  const x = e.changedTouches[0].clientX - doigt.clientX;
+  const y = e.changedTouches[0].clientY - doigt.clientY;
+  doigt = null;
+  if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y)) allerVers(x < 0 ? 1 : -1);
 });
 
 

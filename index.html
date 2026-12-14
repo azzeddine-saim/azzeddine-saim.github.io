@@ -250,8 +250,13 @@
       <button id="plus-photos" class="bouton bouton-clair" type="button" data-t="photos.plus">Voir plus</button>
 
       <dialog id="grande-photo" class="grande-photo">
+        <button id="photo-avant" class="fleche" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <img src="" alt="">
-        <button type="button" class="bouton bouton-blanc" data-t="photos.fermer">Fermer</button>
+        <button id="photo-apres" class="fleche" type="button" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="grande-photo-bas">
+          <p><span id="photo-titre"></span> <span id="photo-numero" dir="ltr"></span></p>
+          <button type="button" class="bouton bouton-blanc" data-t="photos.fermer">Fermer</button>
+        </div>
       </dialog>
     </section>
 
